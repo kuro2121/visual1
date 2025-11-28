@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOME | イタリアン Wine Bar ChibaTech</title>
+    
+    <style>
+/* style.css の内容 */
+
+/* === 0. 変数定義 (カラーコーディネート) === */
+:root {
+    --main-color: #0A2A46;    /* リッチネイビー */
+    --accent-color: #D4AF37;  /* メタリックゴールド */
+    --base-color: #F5F5F5;    /* オフホワイト */
+    --secondary-color: #800020; /* ボルドー */
+    --text-dark: #333333;
+    --text-light: #F5F5F5;
+}
+
+/* === 1. リセットと基本設定 (共通) === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Times New Roman', Times, serif, 'Noto Sans JP', sans-serif; 
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--base-color); 
+    padding-top: 60px; /* 固定ヘッダーの高さ分 */
+}
+
+a {
+    text-decoration: none;
+    color: var(--main-color);
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--accent-color); 
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif, 'Noto Sans JP', sans-serif; 
+    color: var(--main-color);
+    margin-bottom: 0.5em;
+}
+
+/* === 2. ヘッダーとナビゲーション (共通) === */
+.main-header {
+    background-color: var(--main-color); /* #0A2A46 */
+    position: fixed; 
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-img {
+    height: 40px; 
+    width: auto;
+    display: block; 
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav ul li a {
+    color: var(--text-light); 
+    padding: 15px 20px;
+    display: block;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* アクティブクラス (全ページ共通のスタイル) */
+.main-nav ul li a:hover,
+.main-nav ul li a.active, 
+.main-nav ul li a.active-menu, 
+.main-nav ul li a.active-concept, 
+.main-nav ul li a.active-access, 
+.main-nav ul li a.active-gallery { 
+    color: var(--accent-color); 
+    border-bottom: 3px solid var(--accent-color);
+}
+
+/* 予約ボタン (共通) */
+.btn-reserve, .reserve-link {
+    display: inline-block;
+    background-color: var(--accent-color); 
+    color: var(--main-color); 
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s;
+}
+
+.btn-reserve:hover, .reserve-link:hover {
+    background-color: #E2C56F; 
+}
+
+/* === 3. ヒーローセクション (HOMEのみ) === */
+.hero-section {
+    position: relative;
+    height: 100vh; 
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 0; 
+}
+
+.video-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    color: var(--text-light); 
+    background-color: rgba(0, 0, 0, 0.4); 
+    padding: 40px;
+}
+
+.hero-overlay h1 {
+    font-size: 3em;
+    color: var(--text-light); 
+    margin-bottom: 0.2em;
+}
+
+.hero-overlay p {
+    font-size: 1.2em;
+    margin-bottom: 1.5em;
+}
+
+
+/* === 4. グリッドセクション (HOMEのみ) === */
+.info-grid-section {
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 40px; 
+}
+
+.grid-item {
+    background-color: #FFFFFF; 
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.feature-img {
+    width: 100%;
+    height: auto;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    filter: brightness(1.05) saturate(1.1); 
+}
+
+.grid-item h2 {
+    color: var(--secondary-color); 
+    border-bottom: 2px solid var(--accent-color); 
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.grid-item ul {
+    list-style: none;
+}
+
+.grid-item ul li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #E0E0E0;
+}
+
+.grid-item .read-more, .btn-menu {
+    display: block;
+    margin-top: 15px;
+    text-align: right;
+    color: var(--accent-color); 
+    font-weight: bold;
+}
+
+/* === 5. コンセプトプレビュー (HOMEのみ) === */
+.concept-preview {
+    background-color: var(--main-color); 
+    color: var(--text-light);
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.concept-preview h2 {
+    color: var(--accent-color); 
+}
+
+.btn-concept {
+    display: inline-block;
+    border: 2px solid var(--accent-color); 
+    color: var(--accent-color);
+    padding: 10px 25px;
+    margin-top: 20px;
+    border-radius: 5px;
+}
+
+.btn-concept:hover {
+    background-color: var(--accent-color);
+    color: var(--main-color); 
+}
+
+/* === 6. フッター (共通) === */
+.main-footer {
+    background-color: var(--main-color); 
+    color: var(--text-light); 
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9em;
+}
+
+/* --- ページ固有スタイル --- */
+
+/* 7. 全ページ共通コンテンツスタイル */
+.main-content { max-width: 1000px; margin: 40px auto; padding: 20px; }
+.page-title { text-align: center; font-size: 2.8em; color: var(--secondary-color); border-bottom: 3px solid var(--accent-color); padding-bottom: 20px; margin-bottom: 40px; }
+
+/* 8. MENUページ固有のスタイル */
+.menu-hero {
+    background: #CCC center/cover no-repeat; 
+    color: var(--text-light);
+    text-align: center;
+    padding: 100px 20px 80px;
+    margin-bottom: 40px;
+    position: relative;
+    padding-top: 160px; 
+}
+.menu-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.45); 
+    z-index: 1;
+}
+.menu-hero-content {
+    position: relative;
+    z-index: 5;
+}
+.menu-hero h1 {
+    font-size: 3em;
+    color: var(--accent-color); 
+    margin-bottom: 0.1em;
+}
+.menu-hero p {
+    font-size: 1.1em;
+    color: var(--text-light);
+    max-width: 800px;
+    margin: 0 auto;
+}
+.menu-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+}
+.menu-section {
+    background-color: #FFFFFF;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 40px;
+}
+.menu-section h2 {
+    font-size: 2.2em;
+    color: var(--secondary-color); 
+    border-bottom: 3px solid var(--accent-color);
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+.menu-list {
+    list-style: none;
+}
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px dotted #AAAAAA;
+    padding: 15px 0;
+}
+.item-details {
+    flex-grow: 1;
+}
+.item-details h3 {
+    font-size: 1.2em;
+    color: var(--main-color);
+    margin-bottom: 5px;
+}
+.item-details p {
+    font-size: 0.9em;
+    color: #666666;
+    line-height: 1.4;
+}
+.item-price {
+    font-size: 1.4em;
+    color: var(--secondary-color);
+    font-weight: bold;
+    margin-left: 20px;
+    white-space: nowrap; 
+}
+.btn-reserve-menu {
+    display: block;
+    width: 300px;
+    margin: 40px auto 0;
+    text-align: center;
+    background-color: var(--accent-color);
+    color: var(--main-color);
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s;
+}
+.btn-reserve-menu:hover {
+    background-color: #E2C56F;
+}
+
+/* 9. CONCEPTページ固有のスタイル */
+.concept-section { margin-bottom: 60px; text-align: center; }
+.concept-section h2 { font-size: 2em; color: var(--main-color); margin-bottom: 15px; }
+.concept-section p { font-size: 1.1em; max-width: 800px; margin: 0 auto 30px; }
+.chef-profile { display: flex; gap: 40px; align-items: center; background-color: #FFF; padding: 40px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); }
+.chef-photo { flex-shrink: 0; }
+.chef-photo img { width: 300px; height: 300px; object-fit: cover; border-radius: 50%; border: 5px solid var(--accent-color); }
+.chef-details h3 { font-size: 1.8em; color: var(--secondary-color); margin-bottom: 10px; }
+.chef-details p { margin-bottom: 15px; }
+
+
+/* 10. ACCESSページ固有のスタイル */
+.info-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; margin-bottom: 60px; }
+.info-item h2 { font-size: 1.8em; color: var(--main-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 10px; margin-bottom: 20px; }
+.info-item ul { list-style: none; }
+.info-item ul li { padding: 8px 0; border-bottom: 1px dotted #E0E0E0; }
+.map-container { 
+    height: 400px; 
+    border: 1px solid #CCC;
+    overflow: hidden; 
+} 
+.map-container img {
+    width: 100%; 
+    height: 100%;
+    object-fit: cover; 
+}
+.reserve-section { text-align: center; background-color: #FFF; padding: 40px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); }
+.reserve-section h2 { color: var(--secondary-color); margin-bottom: 15px; }
+
+
+/* 11. GALLERYページ固有のスタイル */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 20px;
+    padding: 20px 0;
+}
+.gallery-item {
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.gallery-item img {
+    width: 100%;
+    height: 300px; 
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+.gallery-item img:hover {
+    transform: scale(1.05); 
+}
+
+
+/* === 12. レスポンシブ対応 (共通) === */
+@media (max-width: 768px) {
+    body {
+        padding-top: 100px; 
+    }
+    .header-content {
+        flex-direction: column;
+    }
+    .main-nav ul {
+        flex-direction: column;
+        width: 100%;
+    }
+    .main-nav ul li a {
+        text-align: center;
+        padding: 10px 20px;
+    }
+    .grid-container {
+        grid-template-columns: 1fr; 
+    }
+    .hero-overlay h1 {
+        font-size: 2em;
+    }
+    
+    .menu-hero { padding-top: 140px; }
+    .menu-section { padding: 20px; }
+    .menu-item {
+        flex-direction: column; 
+        align-items: flex-start;
+    }
+    .item-price {
+        margin-top: 5px;
+        margin-left: 0;
+    }
+    .btn-reserve-menu { width: 100%; }
+
+    .chef-profile { flex-direction: column; text-align: center; }
+    .chef-photo img { width: 200px; height: 200px; }
+    
+    .info-grid { grid-template-columns: 1fr; }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-content">
+            <a href="index.html" class="logo-link">
+                <img src="images/logo.jpg" alt="ChibaTech Wine Bar Logo" class="logo-img">
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="active">HOME</a></li>
+                    <li><a href="menu.html">MENU</a></li>
+                    <li><a href="concept.html">CONCEPT & CHEF</a></li>
+                    <li><a href="access.html">ACCESS & RESERVE</a></li>
+                    <li><a href="gallery.html">GALLERY</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="video-container">
+                <video autoplay muted loop playsinline class="hero-video">
+                    <source src="wine_intro.mp4" type="video/mp4">
+                    </video>
+            </div>
+            <div class="hero-overlay">
+                <h1>Italian Elegance Meets Chiba Innovation.</h1>
+                <p>洗練された技術が織りなす、千葉発のモダンイタリアン</p>
+                <a href="access.html#reserve" class="btn-reserve">オンライン予約</a>
+            </div>
+        </section>
+
+        <section class="info-grid-section">
+            <div class="grid-container">
+                <article class="grid-item news">
+                    <h2>最新情報</h2>
+                    <ul>
+                        <li><time datetime="2025-11-28">2025.11.28</time> 【重要】年末年始の営業スケジュールと休業日について</li>
+                        <li><time datetime="2025-11-01">2025.11.01</time> 【MENU】国産トリュフとジビエを用いた冬の特別コースを開始しました</li>
+                        <li><time datetime="2025-10-15">2025.10.15</time> テクニカルソムリエが厳選！イタリア各州の「土着品種ワイン」特集</li>
+                        <li><time datetime="2025-10-01">2025-10-01</time> ランチ営業時間を11:30からに変更いたします</li>
+                    </ul>
+                    <a href="#" class="read-more">一覧を見る</a>
+                </article>
+
+                <article class="grid-item feature-menu">
+                    <h2>今月のおすすめ</h2>
+                    <img src="steak_feature.jpg" alt="厳選国産牛のグリル" class="feature-img">
+                    <h3>厳選国産牛のグリル</h3>
+                    <p>低温調理で旨味を最大限に引き出した後、強火で表面を香ばしく焼き上げた、まさにモダン技術の結晶です。</p>
+                    <a href="menu.html" class="btn-menu">メニュー詳細へ</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="concept-preview">
+            <h2>ChibaTechのこだわり</h2>
+            <p>地元の新鮮な食材と、最新の調理技術（Tech）を融合させ、伝統的なイタリアンに革新をもたらします。<br>シェフの情熱と技術が詰まった、五感で味わうモダンな食体験をご提供します。</p>
+            <a href="concept.html" class="btn-concept">詳しく見る</a>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 Italian Wine Bar ChibaTech. All Rights Reserved.</p>
+        </footer>
+
+</body>
+</html>
